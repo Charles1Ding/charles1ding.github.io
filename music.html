@@ -1,433 +1,384 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <meta property="og:title" content="Music · Charles" />
-  <meta property="og:description" content="Songs I've been vibing to lately — click to listen" />
-  <meta property="og:image" content="https://charles1ding.github.io/favicon.png" />
-  <meta property="og:url" content="https://charles1ding.github.io" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music · Charles</title>
-  <script src="curriculum.js?v=7"></script>
-  <link rel="stylesheet" href="ap-theme.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html, body {
-      min-height: 100vh;
-      font-family: 'Nunito', sans-serif;
-    }
-
-    /* ── Background ── */
-    .bg {
-      position: fixed;
-      inset: 0;
-      background: url('bg.webp') center center / cover no-repeat;
-      z-index: 0;
-    }
-    .bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(255,255,255,0.22);
-    }
-
-    /* ── Layout ── */
-    .page {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 20px 80px;
-    }
-
-    /* ── Nav ── */
-    nav {
-      width: 100%;
-      max-width: 900px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 0 0;
-      gap: 36px;
-    }
-    .nav-logo {
-      font-family: 'Nunito', sans-serif;
-      font-style: italic;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: #2d5fa3;
-      letter-spacing: 0.5px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #3a5a8c;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #1a3a6b; }
-
-    /* ── Page Title ── */
-    .page-title {
-      margin-top: 50px;
-      font-family: 'Nunito', sans-serif;
-      font-size: clamp(2.2rem, 5.5vw, 3.5rem);
-      font-weight: 800;
-      font-style: italic;
-      color: #1e3a6e;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-    .page-subtitle {
-      margin-top: 8px;
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      font-weight: 600;
-      font-style: italic;
-      color: #2563c7;
-      opacity: 0.85;
-      text-align: center;
-    }
-    .page-divider {
-      width: 120px;
-      height: 3px;
-      background: linear-gradient(90deg, #4a78c8, #0e8a6d);
-      border-radius: 2px;
-      margin: 16px auto 0;
-    }
-
-    /* ── Song list ── */
-    .song-list {
-      width: 100%;
-      max-width: 760px;
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .song-card {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      background: rgba(255,255,255,0.82);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(74,120,200,0.18);
-      border-radius: 16px;
-      padding: 16px 20px;
-      transition: transform 0.22s, box-shadow 0.22s;
-      text-decoration: none;
-      color: inherit;
-    }
-    .song-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(37,99,199,0.13);
-    }
-    .song-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #4a78c8, #2563c7);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .song-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .song-name {
-      font-family: 'Nunito', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 800;
-      font-style: italic;
-      color: #1e3a6e;
-      line-height: 1.3;
-      letter-spacing: 0.2px;
-    }
-    .song-artist {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #4a78c8;
-      margin-top: 2px;
-    }
-    .song-album {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: #8aafd8;
-      margin-top: 1px;
-      font-style: italic;
-    }
-    .song-play {
-      flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2563c7, #1e3a6e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.22s, box-shadow 0.22s;
-    }
-    .song-card:hover .song-play {
-      transform: scale(1.08);
-      box-shadow: 0 4px 16px rgba(37,99,199,0.3);
-    }
-    .song-play svg {
-      width: 20px;
-      height: 20px;
-      fill: #fff;
-      margin-left: 3px;
-    }
-
-    /* ── Back link ── */
-    .back-link {
-      margin-top: 48px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #4a78c8;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: #1a3a6b; }
-
-    /* ── Footer ── */
-    footer {
-      margin-top: 50px;
-      font-family: 'Caveat', cursive;
-      font-size: 1.15rem;
-      color: #6a8fc0;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-    footer span { color: #c06a7a; }
-
-    /* ── Responsive ── */
-    @media (max-width: 580px) {
-      .page-title { font-size: 1.8rem; }
-      .song-card { padding: 12px 14px; gap: 12px; }
-      .song-name { font-size: 1rem; }
-    }
-  </style>
-<link rel="stylesheet" href="dark-mode.css">
-
-<link rel="canonical" href="https://charles1ding.github.io/music.html" />
-</head>
-<body>
-
-<div class="bg"></div>
-
-<div class="page">
-
-  <nav>
-    <a class="nav-logo" href="index.html" style="text-decoration:none;">Charles.chem</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-    </ul>
-  
-    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">🌙</button></nav>
-
-  <h1 class="page-title">🎵 My Playlist</h1>
-  <p class="page-subtitle">Songs I've been vibing to lately — click to listen</p>
-  <div class="page-divider"></div>
-
-  <div class="song-list">
-
-    <!-- 1. Fly Me To The Moon - Frank Sinatra / Count Basie -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Fly%20Me%20To%20The%20Moon%20Frank%20Sinatra%20%2F%20Count%20Basie&type=1" target="_blank" rel="noopener">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta property="og:title" content="Music · Charles" />
+  <meta property="og:description" content="Songs I've been vibing to lately — click to listen" />
+  <meta property="og:image" content="https://charles1ding.github.io/favicon.png" />
+  <meta property="og:url" content="https://charles1ding.github.io" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music · Charles</title>
+  <script src="curriculum.js?v=7"></script>
+  <link rel="stylesheet" href="ap-theme.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ── Background ── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: url('bg.webp') center center / cover no-repeat;
+      z-index: 0;
+    }
+    .bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.22);
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px 80px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 0 0;
+      gap: 36px;
+    }
+    .nav-logo {
+      font-family: 'Nunito', sans-serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #2d5fa3;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #3a5a8c;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1a3a6b; }
+
+    /* ── Page Title ── */
+    .page-title {
+      margin-top: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+      font-weight: 800;
+      font-style: italic;
+      color: #1e3a6e;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    .page-subtitle {
+      margin-top: 8px;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 600;
+      font-style: italic;
+      color: #2563c7;
+      opacity: 0.85;
+      text-align: center;
+    }
+    .page-divider {
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, #4a78c8, #0e8a6d);
+      border-radius: 2px;
+      margin: 16px auto 0;
+    }
+
+    /* ── Song list ── */
+    .song-list {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .song-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(74,120,200,0.18);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: transform 0.22s, box-shadow 0.22s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .song-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(37,99,199,0.13);
+    }
+    .song-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4a78c8, #2563c7);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .song-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .song-name {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #1e3a6e;
+      line-height: 1.3;
+      letter-spacing: 0.2px;
+    }
+    .song-artist {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4a78c8;
+      margin-top: 2px;
+    }
+    .song-album {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #8aafd8;
+      margin-top: 1px;
+      font-style: italic;
+    }
+    .song-play {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563c7, #1e3a6e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .song-card:hover .song-play {
+      transform: scale(1.08);
+      box-shadow: 0 4px 16px rgba(37,99,199,0.3);
+    }
+    .song-play svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      margin-left: 3px;
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      margin-top: 48px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #4a78c8;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #1a3a6b; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 50px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: #6a8fc0;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    footer span { color: #c06a7a; }
+
+    /* ── Responsive ── */
+    @media (max-width: 580px) {
+      .page-title { font-size: 1.8rem; }
+      .song-card { padding: 12px 14px; gap: 12px; }
+      .song-name { font-size: 1rem; }
+    }
+  </style>
+<link rel="stylesheet" href="dark-mode.css">
+
+<link rel="canonical" href="https://charles1ding.github.io/music.html" />
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="page">
+
+  <nav>
+    <a class="nav-logo" href="index.html" style="text-decoration:none;">Charles.chem</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">🌙</button></nav>
+
+  <h1 class="page-title">🎵 My Playlist</h1>
+  <p class="page-subtitle">Songs I've been vibing to lately — click to listen</p>
+  <div class="page-divider"></div>
+
+  <div class="song-list">
+
+    <!-- 1. Dive - Olivia Dean -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Dive%20Olivia%20Dean&type=1" target="_blank" rel="noopener">
       <div class="song-num">1</div>
       <div class="song-info">
-        <div class="song-name">Fly Me To The Moon</div>
-        <div class="song-artist">Frank Sinatra / Count Basie</div>
-        <div class="song-album">Nothing But The Best</div>
+        <div class="song-name">Dive</div>
+        <div class="song-artist">Olivia Dean</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 2. Runaway Baby - Bruno Mars -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Runaway%20Baby%20Bruno%20Mars&type=1" target="_blank" rel="noopener">
+    <!-- 2. Let Alone The One You Love - Olivia Dean -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Let%20Alone%20The%20One%20You%20Love%20Olivia%20Dean&type=1" target="_blank" rel="noopener">
       <div class="song-num">2</div>
       <div class="song-info">
-        <div class="song-name">Runaway Baby</div>
-        <div class="song-artist">Bruno Mars</div>
-        <div class="song-album">Doo-Wops &amp; Hooligans</div>
+        <div class="song-name">Let Alone The One You Love</div>
+        <div class="song-artist">Olivia Dean</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 3. Ivy - Frank Ocean -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Ivy%20Frank%20Ocean&type=1" target="_blank" rel="noopener">
+    <!-- 3. Stuck with U - Ariana Grande / Justin Bieber -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Stuck%20with%20U%20Ariana%20Grande%20Justin%20Bieber&type=1" target="_blank" rel="noopener">
       <div class="song-num">3</div>
       <div class="song-info">
-        <div class="song-name">Ivy</div>
-        <div class="song-artist">Frank Ocean</div>
-        <div class="song-album">Blonde</div>
+        <div class="song-name">Stuck with U</div>
+        <div class="song-artist">Ariana Grande / Justin Bieber</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 4. 亏欠 - 张震岳 -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=%E4%BA%8F%E6%AC%A0%20%E5%BC%A0%E9%9C%87%E5%B2%B3&type=1" target="_blank" rel="noopener">
+    <!-- 4. Man I Need - Olivia Dean -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Man%20I%20Need%20Olivia%20Dean&type=1" target="_blank" rel="noopener">
       <div class="song-num">4</div>
       <div class="song-info">
-        <div class="song-name">亏欠</div>
-        <div class="song-artist">张震岳</div>
-        <div class="song-album">跟着感觉走</div>
+        <div class="song-name">Man I Need</div>
+        <div class="song-artist">Olivia Dean</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 5. Isn't She Lovely - HYUKOH / Kim -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Isn%27t%20She%20Lovely%20HYUKOH%20%2F%20Kim&type=1" target="_blank" rel="noopener">
+    <!-- 5. Hong Kong (feat. 王菲季候风) - The Weeknd -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Hong%20Kong%20%28feat.%20%E7%8E%8B%E8%8F%B2%E5%AD%A3%E5%80%99%E9%A3%8E%29%20The%20Weeknd&type=1" target="_blank" rel="noopener">
       <div class="song-num">5</div>
       <div class="song-info">
-        <div class="song-name">Isn't She Lovely</div>
-        <div class="song-artist">HYUKOH / Kim</div>
-        <div class="song-album">Isn't She Lovely (cover)</div>
+        <div class="song-name">Hong Kong (feat. 王菲季候风)</div>
+        <div class="song-artist">The Weeknd</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 6. Moon River - 方大同 -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Moon%20River%20%E6%96%B9%E5%A4%A7%E5%90%8C&type=1" target="_blank" rel="noopener">
+    <!-- 6. Autumn Leaves - The Eddie Higgins Trio -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Autumn%20Leaves%20The%20Eddie%20Higgins%20Trio&type=1" target="_blank" rel="noopener">
       <div class="song-num">6</div>
       <div class="song-info">
-        <div class="song-name">Moon River</div>
-        <div class="song-artist">方大同</div>
-        <div class="song-album">Timeless 可啦思刻</div>
+        <div class="song-name">Autumn Leaves</div>
+        <div class="song-artist">The Eddie Higgins Trio</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 7. 哀人 (i) - 门尼 -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=%E5%93%80%E4%BA%BA%20%28i%29%20%E9%97%A8%E5%B0%BC&type=1" target="_blank" rel="noopener">
+    <!-- 7. Seasons Of Love - Anthony Rapp / Adam Pascal -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Seasons%20Of%20Love%20Anthony%20Rapp%20Adam%20Pascal&type=1" target="_blank" rel="noopener">
       <div class="song-num">7</div>
       <div class="song-info">
-        <div class="song-name">哀人 (i)</div>
-        <div class="song-artist">门尼</div>
-        <div class="song-album">门尼 (MONEY)</div>
+        <div class="song-name">Seasons Of Love</div>
+        <div class="song-artist">Anthony Rapp / Adam Pascal</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 8. 海芋恋 - 萧敬腾 -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=%E6%B5%B7%E8%8A%8B%E6%81%8B%20%E8%90%A7%E6%95%AC%E8%85%BE&type=1" target="_blank" rel="noopener">
+    <!-- 8. So Sick - Ne-Yo -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=So%20Sick%20Ne-Yo&type=1" target="_blank" rel="noopener">
       <div class="song-num">8</div>
       <div class="song-info">
-        <div class="song-name">海芋恋</div>
-        <div class="song-artist">萧敬腾</div>
-        <div class="song-album">萧敬腾 同名专辑</div>
+        <div class="song-name">So Sick</div>
+        <div class="song-artist">Ne-Yo</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 9. 周旋 - 王以太 / 艾热AIR -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=%E5%91%A8%E6%97%8B%20%E7%8E%8B%E4%BB%A5%E5%A4%AA%20%2F%20%E8%89%BE%E7%83%ADAIR&type=1" target="_blank" rel="noopener">
+    <!-- 9. The Girl Of Your Dreams - Ashe -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=The%20Girl%20Of%20Your%20Dreams%20Ashe&type=1" target="_blank" rel="noopener">
       <div class="song-num">9</div>
       <div class="song-info">
-        <div class="song-name">周旋</div>
-        <div class="song-artist">王以太 / 艾热AIR</div>
-        <div class="song-album">太热爱</div>
+        <div class="song-name">The Girl Of Your Dreams</div>
+        <div class="song-artist">Ashe</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
 
-    <!-- 10. Louder Than Words - Andrew Garfield / Vanessa Hudgens -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Louder%20Than%20Words%20Andrew%20Garfield%20%2F%20Vanessa%20Hudgens&type=1" target="_blank" rel="noopener">
+    <!-- 10. Lasso The Moon - Ashe -->
+    <a class="song-card" href="https://music.163.com/#/search/m/?s=Lasso%20The%20Moon%20Ashe&type=1" target="_blank" rel="noopener">
       <div class="song-num">10</div>
       <div class="song-info">
-        <div class="song-name">Louder Than Words</div>
-        <div class="song-artist">Andrew Garfield / Vanessa Hudgens</div>
-        <div class="song-album">Louder Than Words</div>
+        <div class="song-name">Lasso The Moon</div>
+        <div class="song-artist">Ashe</div>
       </div>
       <div class="song-play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </a>
-
-    <!-- 11. 鲜花 - 回春丹乐队 -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=%E9%B2%9C%E8%8A%B1%20%E5%9B%9E%E6%98%A5%E4%B8%B9%E4%B9%90%E9%98%9F&type=1" target="_blank" rel="noopener">
-      <div class="song-num">11</div>
-      <div class="song-info">
-        <div class="song-name">鲜花</div>
-        <div class="song-artist">回春丹乐队</div>
-        <div class="song-album">鲜花</div>
-      </div>
-      <div class="song-play">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-    </a>
-
-    <!-- 12. 独上C楼 (Live) - 周菲戈 -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=%E7%8B%AC%E4%B8%8AC%E6%A5%BC%20%28Live%29%20%E5%91%A8%E8%8F%B2%E6%88%88&type=1" target="_blank" rel="noopener">
-      <div class="song-num">12</div>
-      <div class="song-info">
-        <div class="song-name">独上C楼 (Live)</div>
-        <div class="song-artist">周菲戈</div>
-        <div class="song-album">亚洲新声 第10期</div>
-      </div>
-      <div class="song-play">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-    </a>
-
-    <!-- 13. Blue Bossa - The Eddie Higgins Trio -->
-    <a class="song-card" href="https://music.163.com/#/search/m/?s=Blue%20Bossa%20The%20Eddie%20Higgins%20Trio&type=1" target="_blank" rel="noopener">
-      <div class="song-num">13</div>
-      <div class="song-info">
-        <div class="song-name">Blue Bossa</div>
-        <div class="song-artist">The Eddie Higgins Trio</div>
-        <div class="song-album">You Are Too Beautiful</div>
-      </div>
-      <div class="song-play">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-    </a>
-
-  </div>
-
-  <a class="back-link" href="index.html">← Back to Home</a> <button onclick="openSearch()" style="background:rgba(255,255,255,0.78);backdrop-filter:blur(6px);border:1.5px solid rgba(74,120,200,0.25);border-radius:20px;padding:6px 14px;cursor:pointer;font-family:Nunito,sans-serif;font-size:0.85rem;font-weight:700;color:#2d5fa3;display:flex;align-items:center;gap:6px;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.92)'" onmouseout="this.style.background='rgba(255,255,255,0.78)'">🔍 Search</button>
-
-  <footer>Made with <span>♥</span> by Charles · Music makes life better 🎶</footer>
-
-</div>
-<script src="search-widget.js"></script>
-<script src="dark-mode.js"></script>
-<script>if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{})}</script>
-</body>
-</html>
+
+  </div>
+
+  <a class="back-link" href="index.html">← Back to Home</a> <button onclick="openSearch()" style="background:rgba(255,255,255,0.78);backdrop-filter:blur(6px);border:1.5px solid rgba(74,120,200,0.25);border-radius:20px;padding:6px 14px;cursor:pointer;font-family:Nunito,sans-serif;font-size:0.85rem;font-weight:700;color:#2d5fa3;display:flex;align-items:center;gap:6px;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.92)'" onmouseout="this.style.background='rgba(255,255,255,0.78)'">🔍 Search</button>
+
+  <footer>Made with <span>♥</span> by Charles · Music makes life better 🎶</footer>
+
+</div>
+<script src="search-widget.js"></script>
+<script src="dark-mode.js"></script>
+<script>if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{})}</script>
+</body>
+</html>
