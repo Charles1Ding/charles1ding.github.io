@@ -110,6 +110,16 @@
     "category": "Simulation Model"
   },
   {
+    "title": "合成氨反应发生模型 · Ammonia Reaction Occurrence Model",
+    "url": "haber-collision-model.html",
+    "category": "Simulation Model"
+  },
+  {
+    "title": "合成氨反应产率提高模型 · Ammonia Yield Improvement Model",
+    "url": "haber-front-view.html",
+    "category": "Simulation Model"
+  },
+  {
     "title": "Halogen Displacement",
     "url": "Halogen displacement.html",
     "category": "Simulation Model"
