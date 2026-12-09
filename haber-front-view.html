@@ -36,13 +36,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue-bright);ou
 .stage{
   --u:max(1px, calc(1px / var(--scale, 1)));
   --s1:calc(8 * var(--u)); --s2:calc(16 * var(--u)); --s3:calc(24 * var(--u));
-  --m:calc(16 * var(--u)); --pw:calc(475 * var(--u));
+  --m:calc(16 * var(--u)); --pw:calc(618 * var(--u));
   position:absolute;left:50%;top:50%;width:1920px;height:1080px;
   transform:translate(-50%,-50%) scale(var(--scale,1));
   overflow:hidden;isolation:isolate;
   background:radial-gradient(80% 70% at 32% 30%, var(--bg-0), var(--bg-1) 55%, var(--bg-2));
 }
-@media (max-aspect-ratio: 3/2){ .stage{--pw:calc(430 * var(--u))} }
+@media (max-aspect-ratio: 3/2){ .stage{--pw:calc(560 * var(--u))} }
 
 .grade-blue{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,#8fcaf5,#e8f6ff);
@@ -472,8 +472,8 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
     </div>
     <div class="panel-body">
       <div class="eq-only" id="eqCharts">
-        <div class="chart-card"><h3>Yield vs temperature</h3><canvas id="chartT" width="840" height="430"></canvas></div>
-        <div class="chart-card"><h3>Yield vs pressure</h3><canvas id="chartP" width="840" height="430"></canvas></div>
+        <div class="chart-card"><h3>Yield vs temperature</h3><canvas id="chartT" width="840" height="520"></canvas></div>
+        <div class="chart-card"><h3>Yield vs pressure</h3><canvas id="chartP" width="840" height="520"></canvas></div>
       </div>
       <div class="rate-only" id="rateCharts">
         <div class="chart-card"><h3>Collected vs time</h3><canvas id="chartRate" width="840" height="520"></canvas></div>
@@ -520,7 +520,7 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
       key: 'eq', a: 'N2', b: 'H2', p: 'NH3', p2: null,
       prods: ['NH3', 'NH3'], reprods: ['N2', 'H2', 'H2', 'H2'], per: 2,
       aName: 'N₂', bName: 'H₂', pName: 'NH₃',
-      label: 'N₂ CONVERTED', axisLabel: 'N₂ conversion / %', formula: 'N₂ + 3 H₂ ⇌ 2 NH₃',
+      label: 'N₂ CONVERTED', axisLabel: 'NH₃ yield / %', formula: 'N₂ + 3 H₂ ⇌ 2 NH₃',
       batchA: 2, batchB: 6,
       // original teaching fit: 8.0 % N2 conversion at 600 C / 200 atm
       kp: function (Tc) {
@@ -2774,7 +2774,7 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
   // ---------------------------------------------------------------- charts
   function chartBase(ctx, W, H, x0, x1, y0, y1, xTicks, yTicks, xLabel, yLabel, xFmt) {
     ctx.clearRect(0, 0, W, H);
-    var ml = 88, mr = 34, mt = 26, mb = 68;
+    var ml = 104, mr = 30, mt = 24, mb = 78;
     var pw = W - ml - mr, ph = H - mt - mb;
     var X = function (v) { return ml + (v - x0) / (x1 - x0) * pw; };
     var Y = function (v) { return mt + (1 - (v - y0) / (y1 - y0)) * ph; };
@@ -2787,7 +2787,7 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
       ctx.beginPath(); ctx.moveTo(ml, gy); ctx.lineTo(ml + pw, gy); ctx.stroke();
     }
     ctx.fillStyle = '#6a819b';
-    ctx.font = '600 21px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.font = '700 27px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (var a = 0; a < xTicks.length; a++) {
       var xv = xTicks[a];
@@ -2799,11 +2799,11 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
       ctx.fillText(String(yv), ml - 14, Y(yv));
     }
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.font = '700 22px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.font = '800 28px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillStyle = '#3d5a7a';
     ctx.fillText(xLabel, ml + pw / 2, H - 30);
     ctx.save();
-    ctx.translate(26, mt + ph / 2);
+    ctx.translate(30, mt + ph / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillText(yLabel, 0, 0);
@@ -2811,36 +2811,63 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
     return { X: X, Y: Y, ml: ml, mr: mr, mt: mt, mb: mb, pw: pw, ph: ph };
   }
 
+  /* nothing is drawn at a condition the student has not tried yet */
+  var SEEN_T = {}, SEEN_P = {};
+  function markSeen() {
+    SEEN_T[Math.round(S.T / 20) * 20] = 1;
+    SEEN_P[Math.round(S.P / 10) * 10] = 1;
+  }
+
   function drawEqChartT() {
     var cv = els.chartT; if (!cv) return;
     var ctx = cv.getContext('2d');
     var W = cv.width, H = cv.height;
     var R = rx(), anchor = R.key === 'eq' ? 8 : Math.round(R.alpha(600, 200) * 100);
+    markSeen();
     var ax = chartBase(ctx, W, H, 200, 800, 0, 100, [200, 400, 600, 800], [0, 25, 50, 75, 100], 'T / °C', R.axisLabel);
     // reference at 600 C / 200 atm
     ctx.save();
-    ctx.setLineDash([9, 9]); ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(123,77,255,0.75)';
+    ctx.setLineDash([11, 9]); ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(123,77,255,0.80)';
     ctx.beginPath(); ctx.moveTo(ax.ml, ax.Y(anchor)); ctx.lineTo(ax.ml + ax.pw, ax.Y(anchor)); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = '#7b4dff'; ctx.font = '800 21px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillStyle = '#7b4dff'; ctx.font = '900 27px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
     ctx.fillText(anchor + '%', ax.ml + ax.pw - 2, ax.Y(anchor) - 7);
-    // curve
-    ctx.beginPath();
-    var first = true;
-    for (var i = 0; i <= 180; i++) {
-      var T = 200 + i * 600 / 180;
-      var y = alphaAt(T, S.P) * 100;
-      var x = ax.X(T), yy = ax.Y(y);
-      if (first) { ctx.moveTo(x, yy); first = false; } else ctx.lineTo(x, yy);
+    // only the temperatures the student has actually dialled in
+    var ptsT = [];
+    for (var i = 0; i <= 30; i++) {
+      var T = 200 + i * 20;
+      if (!SEEN_T[T]) continue;
+      ptsT.push({ v: T, y: alphaAt(T, S.P) * 100 });
     }
-    ctx.lineWidth = 4.6; ctx.strokeStyle = '#0a6cff'; ctx.lineJoin = 'round'; ctx.stroke();
+
+    ctx.save();
+    ctx.lineWidth = 5.4; ctx.strokeStyle = '#0a6cff';
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (var q = 1; q < ptsT.length; q++) {
+      var prev = ptsT[q - 1];
+      /* join neighbours only, so gaps stay visible */
+      if (ptsT[q].v - prev.v !== 20) continue;
+      ctx.beginPath();
+      ctx.moveTo(ax.X(prev.v), ax.Y(prev.y));
+      ctx.lineTo(ax.X(ptsT[q].v), ax.Y(ptsT[q].y));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    for (var w = 0; w < ptsT.length; w++) {
+      var pp = ptsT[w];
+      ctx.beginPath();
+      ctx.arc(ax.X(pp.v), ax.Y(pp.y), 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.lineWidth = 3.4; ctx.strokeStyle = '#0a6cff'; ctx.stroke();
+    }
     // current point
     var py = alphaAt(S.T, S.P) * 100;
     var px = ax.X(S.T), ppy = ax.Y(py);
-    ctx.beginPath(); ctx.arc(px, ppy, 11, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = '#f0902a'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(px, ppy, 3.8, 0, Math.PI * 2); ctx.fillStyle = '#f0902a'; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, ppy, 15, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.lineWidth = 5.5; ctx.strokeStyle = '#f0902a'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, ppy, 5.4, 0, Math.PI * 2); ctx.fillStyle = '#f0902a'; ctx.fill();
   }
 
   function drawEqChartP() {
@@ -2865,28 +2892,48 @@ input[type=range]::-moz-range-thumb{width:calc(20 * var(--u));height:calc(20 * v
     var yTicksP = [];
     for (var yv = 0; yv <= ymaxP; yv += stepP) yTicksP.push(yv);
     var R = rx(), anchor = R.key === 'eq' ? 8 : Math.round(R.alpha(600, 200) * 100);
+    markSeen();
     var ax = chartBase(ctx, W, H, 1, 300, 0, ymaxP, [1, 100, 200, 300], yTicksP, 'P / atm', R.axisLabel);
     ctx.save();
-    ctx.setLineDash([9, 9]); ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(123,77,255,0.75)';
+    ctx.setLineDash([11, 9]); ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(123,77,255,0.80)';
     ctx.beginPath(); ctx.moveTo(ax.ml, ax.Y(anchor)); ctx.lineTo(ax.ml + ax.pw, ax.Y(anchor)); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = '#7b4dff'; ctx.font = '800 21px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillStyle = '#7b4dff'; ctx.font = '900 27px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
     ctx.fillText(anchor + '%', ax.ml + ax.pw - 2, ax.Y(anchor) - 7);
-    ctx.beginPath();
-    var first = true;
-    for (var i = 0; i <= 180; i++) {
-      var P = 1 + i * 299 / 180;
-      var y = alphaAt(S.T, P) * 100;
-      var x = ax.X(P), yy = ax.Y(y);
-      if (first) { ctx.moveTo(x, yy); first = false; } else ctx.lineTo(x, yy);
+    // only the pressures the student has actually dialled in
+    var ptsP = [];
+    for (var i = 0; i <= 30; i++) {
+      var P = i * 10;
+      if (P < 1 || !SEEN_P[P]) continue;
+      ptsP.push({ v: P, y: alphaAt(S.T, P) * 100 });
     }
-    ctx.lineWidth = 4.6; ctx.strokeStyle = '#0a6cff'; ctx.lineJoin = 'round'; ctx.stroke();
+
+    ctx.save();
+    ctx.lineWidth = 5.4; ctx.strokeStyle = '#0a6cff';
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (var q2 = 1; q2 < ptsP.length; q2++) {
+      var pv = ptsP[q2 - 1];
+      if (ptsP[q2].v - pv.v !== 10) continue;
+      ctx.beginPath();
+      ctx.moveTo(ax.X(pv.v), ax.Y(pv.y));
+      ctx.lineTo(ax.X(ptsP[q2].v), ax.Y(ptsP[q2].y));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    for (var w2 = 0; w2 < ptsP.length; w2++) {
+      var pq = ptsP[w2];
+      ctx.beginPath();
+      ctx.arc(ax.X(pq.v), ax.Y(pq.y), 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.lineWidth = 3.4; ctx.strokeStyle = '#0a6cff'; ctx.stroke();
+    }
     var py = alphaAt(S.T, S.P) * 100;
     var px = ax.X(S.P), ppy = ax.Y(py);
-    ctx.beginPath(); ctx.arc(px, ppy, 11, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = '#f0902a'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(px, ppy, 3.8, 0, Math.PI * 2); ctx.fillStyle = '#f0902a'; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, ppy, 15, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.lineWidth = 5.5; ctx.strokeStyle = '#f0902a'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, ppy, 5.4, 0, Math.PI * 2); ctx.fillStyle = '#f0902a'; ctx.fill();
   }
 
   function drawRateChart() {
