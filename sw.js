@@ -1,5 +1,5 @@
 // Service Worker for charles1ding.github.io — PWA offline cache
-const CACHE = 'charles-chem-v3';
+const CACHE = 'charles-chem-v4';
 const STATIC = [
   '/',
   '/index.html',
