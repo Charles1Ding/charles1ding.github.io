@@ -193,5 +193,221 @@ const DATA = {
         {"file":"0620_Chemistry_March_2026_Question_Paper_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"119 KB"}
       ]
     }
+  },
+  "2016": {
+    "March": {
+      "Mark Scheme": [
+        {"file":"0620_m16_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"86 KB"},
+        {"file":"0620_m16_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"177 KB"},
+        {"file":"0620_m16_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"111 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_m16_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"204 KB"},
+        {"file":"0620_m16_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1010 KB"},
+        {"file":"0620_m16_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"881 KB"}
+      ]
+    },
+    "June": {
+      "Mark Scheme": [
+        {"file":"0620_s16_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"104 KB"},
+        {"file":"0620_s16_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"156 KB"},
+        {"file":"0620_s16_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"126 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_s16_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"218 KB"},
+        {"file":"0620_s16_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"893 KB"},
+        {"file":"0620_s16_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"891 KB"}
+      ]
+    },
+    "November": {
+      "Mark Scheme": [
+        {"file":"0620_w16_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"128 KB"},
+        {"file":"0620_w16_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"177 KB"},
+        {"file":"0620_w16_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"143 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_w16_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"213 KB"},
+        {"file":"0620_w16_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"931 KB"},
+        {"file":"0620_w16_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"916 KB"}
+      ]
+    }
+  },
+  "2017": {
+    "March": {
+      "Mark Scheme": [
+        {"file":"0620_m17_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"126 KB"},
+        {"file":"0620_m17_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"189 KB"},
+        {"file":"0620_m17_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"149 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_m17_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"233 KB"},
+        {"file":"0620_m17_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.4 MB"},
+        {"file":"0620_m17_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"882 KB"}
+      ]
+    },
+    "June": {
+      "Mark Scheme": [
+        {"file":"0620_s17_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"128 KB"},
+        {"file":"0620_s17_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"198 KB"},
+        {"file":"0620_s17_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"159 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_s17_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"361 KB"},
+        {"file":"0620_s17_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.2 MB"},
+        {"file":"0620_s17_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"993 KB"}
+      ]
+    },
+    "November": {
+      "Mark Scheme": [
+        {"file":"0620_w17_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"83 KB"},
+        {"file":"0620_w17_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"146 KB"},
+        {"file":"0620_w17_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"112 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_w17_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"342 KB"},
+        {"file":"0620_w17_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.3 MB"},
+        {"file":"0620_w17_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"977 KB"}
+      ]
+    }
+  },
+  "2018": {
+    "March": {
+      "Mark Scheme": [
+        {"file":"0620_m18_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"82 KB"},
+        {"file":"0620_m18_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"126 KB"},
+        {"file":"0620_m18_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"119 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_m18_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"278 KB"},
+        {"file":"0620_m18_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.2 MB"},
+        {"file":"0620_m18_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.1 MB"}
+      ]
+    },
+    "June": {
+      "Mark Scheme": [
+        {"file":"0620_s18_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"82 KB"},
+        {"file":"0620_s18_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"131 KB"},
+        {"file":"0620_s18_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"114 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_s18_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"260 KB"},
+        {"file":"0620_s18_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.2 MB"},
+        {"file":"0620_s18_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.4 MB"}
+      ]
+    },
+    "November": {
+      "Mark Scheme": [
+        {"file":"0620_w18_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"82 KB"},
+        {"file":"0620_w18_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"230 KB"},
+        {"file":"0620_w18_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"104 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_w18_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"308 KB"},
+        {"file":"0620_w18_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.2 MB"},
+        {"file":"0620_w18_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.1 MB"}
+      ]
+    }
+  },
+  "2019": {
+    "March": {
+      "Mark Scheme": [
+        {"file":"0620_m19_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"93 KB"},
+        {"file":"0620_m19_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"166 KB"},
+        {"file":"0620_m19_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"122 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_m19_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"243 KB"},
+        {"file":"0620_m19_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.3 MB"},
+        {"file":"0620_m19_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"937 KB"}
+      ]
+    },
+    "June": {
+      "Mark Scheme": [
+        {"file":"0620_s19_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"94 KB"},
+        {"file":"0620_s19_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"155 KB"},
+        {"file":"0620_s19_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"150 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_s19_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"360 KB"},
+        {"file":"0620_s19_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.4 MB"},
+        {"file":"0620_s19_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.0 MB"}
+      ]
+    },
+    "November": {
+      "Mark Scheme": [
+        {"file":"0620_w19_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"94 KB"},
+        {"file":"0620_w19_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"150 KB"},
+        {"file":"0620_w19_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"114 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_w19_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"305 KB"},
+        {"file":"0620_w19_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.2 MB"},
+        {"file":"0620_w19_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.0 MB"}
+      ]
+    }
+  },
+  "2020": {
+    "March": {
+      "Mark Scheme": [
+        {"file":"0620_m20_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"140 KB"},
+        {"file":"0620_m20_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"229 KB"},
+        {"file":"0620_m20_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"196 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_m20_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"290 KB"},
+        {"file":"0620_m20_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.1 MB"},
+        {"file":"0620_m20_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.1 MB"}
+      ]
+    },
+    "November": {
+      "Mark Scheme": [
+        {"file":"0620_w20_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"142 KB"},
+        {"file":"0620_w20_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"246 KB"},
+        {"file":"0620_w20_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"206 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_w20_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"373 KB"},
+        {"file":"0620_w20_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.1 MB"},
+        {"file":"0620_w20_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.0 MB"}
+      ]
+    }
+  },
+  "2021": {
+    "March": {
+      "Mark Scheme": [
+        {"file":"0620_m21_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"159 KB"},
+        {"file":"0620_m21_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"273 KB"},
+        {"file":"0620_m21_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"218 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_m21_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"396 KB"},
+        {"file":"0620_m21_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.1 MB"},
+        {"file":"0620_m21_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.0 MB"}
+      ]
+    },
+    "June": {
+      "Mark Scheme": [
+        {"file":"0620_s21_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"159 KB"},
+        {"file":"0620_s21_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"263 KB"},
+        {"file":"0620_s21_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"232 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_s21_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"285 KB"},
+        {"file":"0620_s21_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.2 MB"},
+        {"file":"0620_s21_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.1 MB"}
+      ]
+    },
+    "November": {
+      "Mark Scheme": [
+        {"file":"0620_w21_ms_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"159 KB"},
+        {"file":"0620_w21_ms_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"302 KB"},
+        {"file":"0620_w21_ms_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"245 KB"}
+      ],
+      "Question Paper": [
+        {"file":"0620_w21_qp_22.pdf","paper":"22","label":"Paper 22 - Multiple Choice (Extended)", "size":"311 KB"},
+        {"file":"0620_w21_qp_42.pdf","paper":"42","label":"Paper 42 - Theory (Extended)", "size":"1.3 MB"},
+        {"file":"0620_w21_qp_62.pdf","paper":"62","label":"Paper 62 - Alt. to Practical", "size":"1.0 MB"}
+      ]
+    }
   }
 };
